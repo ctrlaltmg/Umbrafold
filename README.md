@@ -23,7 +23,7 @@ Choose a folder and where its copy goes: a cloud drive such as Proton Drive, iCl
 - **Private.** No network access, no accounts, no analytics. It never needs Full Disk Access.
 - **Locked in.** Copying is done by a separate program that can only read the original and write the copy. macOS enforces it.
 - **Self-reliant.** It waits for missing disks, catches up after sleep, tries again after errors and checks everything every 10 minutes.
-- **Light.** About 17 MB of memory and no processor time when nothing changes.
+- **Light.** About 50 MB of memory, and next to no processor time when nothing changes.
 
 ## Install
 
