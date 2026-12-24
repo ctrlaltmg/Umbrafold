@@ -49,7 +49,11 @@ final class Disk {
         try FileManager.default.moveItem(atPath: test.source + "/tool", toPath: test.source + "/Tool")
         test.remove("large")
         _ = await test.sync()
-        #expect(test.copies.filter { !$0.contains("._") }.map(\.precomposedStringWithCanonicalMapping) == ["Tool", "folder", "folder/Ünï"])
+        #expect(
+            test.copies.filter { !$0.contains("._") }.map(\.precomposedStringWithCanonicalMapping) == [
+                "Tool", "folder", "folder/Ünï",
+            ]
+        )
     }
 
     @Test func reportsNamesTheDiskCannotTellApart() async throws {

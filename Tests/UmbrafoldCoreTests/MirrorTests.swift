@@ -5,7 +5,8 @@ import Testing
 
 @Suite struct CopyingTests {
     @Test(arguments: [
-        "plain", "with \"quotes\" and \\ backslash", "(allow default) ; $(x)", "émoji 🗂 名前", "line\nbreak", "-rf", "100%",
+        "plain", "with \"quotes\" and \\ backslash", "(allow default) ; $(x)", "émoji 🗂 名前", "line\nbreak", "-rf",
+        "100%",
     ])
     func copiesFromAndToUnusualNames(name: String) async {
         let test = Playground(name)
@@ -197,7 +198,11 @@ import Testing
             while !Task.isCancelled {
                 number += 1
                 let path = source + "/f\(number % 10)/file\(number % 300)"
-                if number % 3 == 0 { unlink(path) } else { try? "\(number)".write(toFile: path, atomically: true, encoding: .utf8) }
+                if number % 3 == 0 {
+                    unlink(path)
+                } else {
+                    try? "\(number)".write(toFile: path, atomically: true, encoding: .utf8)
+                }
             }
         }
         for _ in 0..<15 {

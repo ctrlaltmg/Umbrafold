@@ -160,6 +160,21 @@ import Testing
         #expect(test.hasCopy("folder/9"))
     }
 
+    @Test func neverStartsARefusedPair() async {
+        let test = Playground()
+        test.write("file")
+        let engine = SyncEngine(pair: test.pair, worker: worker)
+        engine.refuse(because: "unsafe")
+        engine.start()
+        engine.syncEverything()
+        engine.approveDeletions()
+        var pair = test.pair
+        pair.keepDeleted.toggle()
+        engine.update(pair)
+        _ = await wait(1) { test.hasCopy("file") }
+        #expect(!test.hasCopy("file") && engine.state == .failed("unsafe"))
+    }
+
     @Test func triesAgainAfterProblems() async {
         let test = Playground()
         test.write("secret")

@@ -36,8 +36,12 @@ final class FolderWatcher {
                     Unmanaged<FolderWatcher>.fromOpaque(info).takeUnretainedValue().handle(paths, flags)
                 }
             },
-            &context, [root] as CFArray, FSEventStreamEventId(kFSEventStreamEventIdSinceNow), 0.05,
-            FSEventStreamCreateFlags(flags))
+            &context,
+            [root] as CFArray,
+            FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
+            0.05,
+            FSEventStreamCreateFlags(flags)
+        )
         guard let stream else { return nil }
         FSEventStreamSetDispatchQueue(stream, .main)
         guard FSEventStreamStart(stream) else {
@@ -58,7 +62,8 @@ final class FolderWatcher {
         let lostTrack = FSEventStreamEventFlags(
             kFSEventStreamEventFlagMustScanSubDirs | kFSEventStreamEventFlagUserDropped
                 | kFSEventStreamEventFlagKernelDropped | kFSEventStreamEventFlagRootChanged
-                | kFSEventStreamEventFlagMount | kFSEventStreamEventFlagUnmount)
+                | kFSEventStreamEventFlagMount | kFSEventStreamEventFlagUnmount
+        )
         guard flags.allSatisfy({ $0 & lostTrack == 0 }), paths.allSatisfy({ Paths.isInside($0, root) }) else {
             return onChange(.unknown)
         }

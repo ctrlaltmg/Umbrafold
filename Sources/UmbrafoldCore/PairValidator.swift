@@ -1,7 +1,10 @@
 import Foundation
 
 public enum PairProblem: LocalizedError, Equatable {
-    case notAFolder(String), same, nested, unsafeDestination(String), overlapsOtherPair
+    case notAFolder(String)
+    case same, nested
+    case unsafeDestination(String)
+    case overlapsOtherPair
 
     public var errorDescription: String? {
         switch self {
@@ -18,7 +21,10 @@ public enum PairProblem: LocalizedError, Equatable {
 /// Refuses pairs that could overwrite or delete something unexpected.
 public enum PairValidator {
     public static func check(
-        source: String, destination: String, others: [SyncPair], home: String = NSHomeDirectory()
+        source: String,
+        destination: String,
+        others: [SyncPair],
+        home: String = NSHomeDirectory()
     ) throws(PairProblem) {
         let source = try folder(source), destination = try folder(destination)
         if source == destination { throw .same }
@@ -63,7 +69,8 @@ public enum PairValidator {
             home + "/" + $0
         }
         let hidden = Paths.isInside(path, home) && path.dropFirst(home.count + 1).hasPrefix(".")
-        return !hidden && !personal.contains(path) && !["/", "/Users", "/Volumes", "/private", "/private/tmp", "/private/var", home].contains(path)
+        return !hidden && !personal.contains(path)
+            && !["/", "/Users", "/Volumes", "/private", "/private/tmp", "/private/var", home].contains(path)
             && parent != "/Users" && parent != "/Volumes"
     }
 }

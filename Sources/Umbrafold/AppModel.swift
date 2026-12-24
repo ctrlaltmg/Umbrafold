@@ -67,7 +67,7 @@ final class AppModel {
         }
     }
 
-    func stop() { engines.forEach { $0.stop() } }
+    func stop() { for engine in engines { engine.stop() } }
 
     private func add(engineFor pair: SyncPair) {
         let engine = SyncEngine(pair: pair, worker: worker)
@@ -133,7 +133,8 @@ final class AppModel {
             let source = Dialogs.chooseFolder("Choose the folder to keep a copy of", button: "Choose"),
             let destination = Dialogs.chooseFolder(
                 "Choose where to keep the copy of “\((source as NSString).lastPathComponent)”. A new folder is best.",
-                button: "Keep Copy Here")
+                button: "Keep Copy Here"
+            )
         else { return }
         let pair = SyncPair(source: source, destination: destination)
         Task {
@@ -151,7 +152,10 @@ final class AppModel {
     func remove(_ engine: SyncEngine) {
         guard
             Dialogs.confirm(
-                "Stop syncing “\(engine.pair.name)”?", "The folder and its copy stay as they are.", button: "Stop Syncing")
+                "Stop syncing “\(engine.pair.name)”?",
+                "The folder and its copy stay as they are.",
+                button: "Stop Syncing"
+            )
         else { return }
         engine.stop()
         Log.write("[\(engine.pair.name)] removed")
@@ -188,13 +192,18 @@ final class AppModel {
         save()
     }
 
-    func syncEverything(after delay: Double = 0) { engines.forEach { $0.syncEverything(after: delay) } }
+    func syncEverything(after delay: Double = 0) {
+        for engine in engines { engine.syncEverything(after: delay) }
+    }
 
     /// Counts what mirroring would delete right now, and asks if that's anything.
     private func confirmDeletions(for pair: SyncPair, action: String) async -> Bool {
         let report = await worker.previewDeletions(for: pair)
         if report.failure != nil {
-            Dialogs.show("The folders couldn't be checked", "Nothing was changed. Make sure that both folders are available.")
+            Dialogs.show(
+                "The folders couldn't be checked",
+                "Nothing was changed. Make sure that both folders are available."
+            )
             return false
         }
         let count = report.pendingDeletions
@@ -204,7 +213,9 @@ final class AppModel {
         return Dialogs.confirm(
             "Delete \(items) from the copy?",
             "They're in \(Paths.abbreviated(pair.destination)), but not in \(Paths.abbreviated(pair.source)). \(fate)",
-            button: action, isDestructive: true)
+            button: action,
+            isDestructive: true
+        )
     }
 }
 

@@ -1,4 +1,4 @@
-// swift-tools-version:6.2
+// swift-tools-version:6.4
 import PackageDescription
 
 let strict: [SwiftSetting] = [.treatAllWarnings(as: .error)]
@@ -15,12 +15,21 @@ let package = Package(
         .executableTarget(name: "Umbrafold", dependencies: ["UmbrafoldCore"], swiftSettings: strict),
         // Speed measurements: swift run -c release umbrafold-bench
         .executableTarget(
-            name: "umbrafold-bench", dependencies: ["UmbrafoldCore", "umbrafold-worker"], swiftSettings: strict),
+            name: "umbrafold-bench",
+            dependencies: ["UmbrafoldCore", "umbrafold-worker"],
+            swiftSettings: strict
+        ),
         .testTarget(
-            name: "UmbrafoldCoreTests", dependencies: ["UmbrafoldCore", "umbrafold-worker", "sandbox-probe"],
-            swiftSettings: strict),
+            name: "UmbrafoldCoreTests",
+            dependencies: ["UmbrafoldCore", "umbrafold-worker", "sandbox-probe"],
+            swiftSettings: strict
+        ),
         // Tries to break out of the worker's sandbox. Only used by the tests.
         .executableTarget(
-            name: "sandbox-probe", dependencies: ["UmbrafoldCore"], path: "Tests/sandbox-probe", swiftSettings: strict),
+            name: "sandbox-probe",
+            dependencies: ["UmbrafoldCore"],
+            path: "Tests/sandbox-probe",
+            swiftSettings: strict
+        ),
     ]
 )

@@ -6,7 +6,8 @@ import Foundation
 let files = FileManager.default
 let root = Paths.resolved(NSTemporaryDirectory())! + "/umbrafold-bench"
 let worker = WorkerProcess(
-    executable: Bundle.main.executableURL!.deletingLastPathComponent().appending(path: "umbrafold-worker"))
+    executable: Bundle.main.executableURL!.deletingLastPathComponent().appending(path: "umbrafold-worker")
+)
 
 @MainActor
 func folders(_ name: String) -> SyncPair {
@@ -39,10 +40,12 @@ func seconds(_ work: () async -> Void) async -> Double {
 func sync(_ pair: SyncPair, changes: Set<String>? = nil, runs: Int = 1) async -> Double {
     var times: [Double] = []
     for _ in 0..<runs {
-        times.append(await seconds {
-            let report = await worker.sync(pair, changes: changes)
-            precondition(report.failure == nil && report.problemCount == 0, "\(report)")
-        })
+        times.append(
+            await seconds {
+                let report = await worker.sync(pair, changes: changes)
+                precondition(report.failure == nil && report.problemCount == 0, "\(report)")
+            }
+        )
     }
     return median(times)
 }
@@ -92,20 +95,26 @@ func measureEngine() async throws {
     for number in 0..<15 {
         let path = "/\(number % 10)/\(number % 10)/live\(number)"
         let source = pair.source + path, copy = pair.destination + path
-        saves.append(await seconds {
-            try! "v1".write(toFile: source, atomically: true, encoding: .utf8)
-            await wait { files.fileExists(atPath: copy) }
-        })
+        saves.append(
+            await seconds {
+                try! "v1".write(toFile: source, atomically: true, encoding: .utf8)
+                await wait { files.fileExists(atPath: copy) }
+            }
+        )
         await wait { engine.state == .upToDate }
-        edits.append(await seconds {
-            try! "v2".write(toFile: source, atomically: false, encoding: .utf8)
-            await wait { files.contents(atPath: copy) == Data("v2".utf8) }
-        })
+        edits.append(
+            await seconds {
+                try! "v2".write(toFile: source, atomically: false, encoding: .utf8)
+                await wait { files.contents(atPath: copy) == Data("v2".utf8) }
+            }
+        )
         await wait { engine.state == .upToDate }
-        deletions.append(await seconds {
-            unlink(source)
-            await wait { !files.fileExists(atPath: copy) }
-        })
+        deletions.append(
+            await seconds {
+                unlink(source)
+                await wait { !files.fileExists(atPath: copy) }
+            }
+        )
         await wait { engine.state == .upToDate }
     }
     let burst = await seconds {

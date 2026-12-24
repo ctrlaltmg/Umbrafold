@@ -13,9 +13,13 @@ public enum Log {
     static func write(_ message: String, to file: URL) {
         // File names can contain line breaks, which could fake an entry.
         let line = message.map { $0.isNewline ? " " : String($0) }.joined()
-        let time = Date().formatted(.verbatim(
-            "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits)",
-            timeZone: .current, calendar: Calendar(identifier: .gregorian)))
+        let time = Date().formatted(
+            .verbatim(
+                "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits)",
+                timeZone: .current,
+                calendar: Calendar(identifier: .gregorian)
+            )
+        )
         queue.async { append(Data("\(time) \(line)\n".utf8), to: file) }
     }
 
@@ -47,6 +51,9 @@ public enum AppFiles {
 
     static func createPrivateFolder(_ folder: URL) {
         try? FileManager.default.createDirectory(
-            at: folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+            at: folder,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
     }
 }

@@ -48,12 +48,18 @@ import Testing
         func problem(_ source: String, _ destination: String, others: [SyncPair] = []) -> PairProblem? {
             do throws(PairProblem) {
                 try PairValidator.check(
-                    source: home + "/" + source, destination: destination.hasPrefix("/") ? destination : home + "/" + destination,
-                    others: others, home: home)
+                    source: home + "/" + source,
+                    destination: destination.hasPrefix("/") ? destination : home + "/" + destination,
+                    others: others,
+                    home: home
+                )
                 return nil
             } catch { return error }
         }
-        for fine in ["Copy", "Documents/../Copy/inside", "Library/CloudStorage/Drive/Copies", "Library/Mobile Documents/iCloud/Copies"] {
+        for fine in [
+            "Copy", "Documents/../Copy/inside", "Library/CloudStorage/Drive/Copies",
+            "Library/Mobile Documents/iCloud/Copies",
+        ] {
             #expect(problem("Projects", fine) == nil, "\(fine)")
         }
         #expect(problem("Projects", "Projects") == .same)
@@ -92,7 +98,8 @@ import Testing
     }
 
     @Test func keepsSettingsPrivateAndComplete() throws {
-        let test = Playground(), file = URL(filePath: test.root + "/app/settings.json"), store = SettingsStore(file: file)
+        let test = Playground(), file = URL(filePath: test.root + "/app/settings.json"),
+            store = SettingsStore(file: file)
         #expect(try store.load() == Settings())
         var settings = Settings()
         settings.pairs = [SyncPair(source: "/a", destination: "/b", maxDeletions: 7, excludes: ["é"], isPaused: true)]
@@ -114,7 +121,9 @@ import Testing
     func refusesBrokenFiles(contents: String) {
         let test = Playground()
         test.write("settings.json", contents, in: test.root)
-        #expect(throws: (any Error).self) { try SettingsStore(file: URL(filePath: test.root + "/settings.json")).load() }
+        #expect(throws: (any Error).self) {
+            try SettingsStore(file: URL(filePath: test.root + "/settings.json")).load()
+        }
     }
 
     @Test func logCannotBeForgedAndStaysSmall() throws {

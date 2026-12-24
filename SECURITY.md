@@ -50,6 +50,7 @@ These problems were found and fixed on the way:
 |---|---|
 | Two pairs could share one destination and delete each other's files | High |
 | A copy's folder could be replaced by a link to another folder after it was added | High |
+| A pair refused as unsafe at launch could still start after sleep | High |
 | A deletion that needed approval was carried out up to the limit before asking | Medium |
 | An approval was kept after a failed sync and could apply to other files later | Medium |
 | A file that changed all the time could delay syncing without end | Medium |

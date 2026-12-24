@@ -21,9 +21,14 @@ public struct SyncPair: Codable, Identifiable, Equatable, Sendable {
     public var isPaused: Bool
 
     public init(
-        id: UUID = UUID(), source: String, destination: String, mirrorDeletions: Bool = true,
-        keepDeleted: Bool = true, maxDeletions: Int = defaultMaxDeletions,
-        excludes: [String] = defaultExcludes, isPaused: Bool = false
+        id: UUID = UUID(),
+        source: String,
+        destination: String,
+        mirrorDeletions: Bool = true,
+        keepDeleted: Bool = true,
+        maxDeletions: Int = defaultMaxDeletions,
+        excludes: [String] = defaultExcludes,
+        isPaused: Bool = false
     ) {
         self.id = id
         self.source = source

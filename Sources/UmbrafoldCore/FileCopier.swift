@@ -16,10 +16,10 @@ struct FileCopier: Sendable {
         name.hasPrefix(temporaryPrefix) && name.hasSuffix(temporarySuffix)
     }
 
-    /// Returns the size of the file.
-    func copyFile(_ item: Item, from source: Folder, to destination: Folder, replacing old: Item?) throws -> Int64 {
+    func copyFile(_ item: Item, from source: Folder, to destination: Folder, replacing old: Item?) throws {
         let input = try check(
-            openat(source.descriptor, item.name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC))
+            openat(source.descriptor, item.name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
+        )
         defer { close(input) }
         var info = stat()
         try check(fstat(input, &info))
@@ -31,7 +31,6 @@ struct FileCopier: Sendable {
                 try write(input, info, to: temporary, in: destination)
             }
         }
-        return info.st_size
     }
 
     func copyLink(_ item: Item, from source: Folder, to destination: Folder, replacing old: Item?) throws {
@@ -42,7 +41,10 @@ struct FileCopier: Sendable {
     }
 
     private func swapIn(
-        _ name: String, in folder: Folder, replacing old: Item?, make: (String) throws -> Void
+        _ name: String,
+        in folder: Folder,
+        replacing old: Item?,
+        make: (String) throws -> Void
     ) throws {
         let temporary = Self.temporaryPrefix + UUID().uuidString + Self.temporarySuffix
         do {

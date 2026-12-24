@@ -30,7 +30,10 @@ enum Dialogs {
     }
 
     private static func run(
-        _ title: String, _ text: String, buttons: [String], isDestructive: Bool = false
+        _ title: String,
+        _ text: String,
+        buttons: [String],
+        isDestructive: Bool = false
     ) -> NSApplication.ModalResponse {
         NSApp.activate()
         let alert = NSAlert()

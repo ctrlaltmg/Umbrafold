@@ -25,7 +25,8 @@ struct ExcludeRules: Sendable {
 
             if fromRoot || text.contains(where: { "/*?[\\".contains($0) }) {
                 patterns.append(
-                    Pattern(text: text, foldersOnly: foldersOnly, fromRoot: fromRoot, hasFolder: text.contains("/")))
+                    Pattern(text: text, foldersOnly: foldersOnly, fromRoot: fromRoot, hasFolder: text.contains("/"))
+                )
             } else if foldersOnly {
                 folderNames.insert(text)
             } else {
@@ -40,7 +41,9 @@ struct ExcludeRules: Sendable {
         return patterns.contains { pattern in
             guard isFolder || !pattern.foldersOnly else { return false }
             if pattern.fromRoot { return matches(pattern.text, path) }
-            if pattern.hasFolder { return matches(pattern.text, path) || matches("*/" + pattern.text, path, deep: true) }
+            if pattern.hasFolder {
+                return matches(pattern.text, path) || matches("*/" + pattern.text, path, deep: true)
+            }
             return matches(pattern.text, name)
         }
     }

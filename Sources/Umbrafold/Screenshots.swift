@@ -7,7 +7,9 @@
     enum Screenshots {
         static func takeIfAsked() -> Bool {
             let arguments = CommandLine.arguments
-            guard let index = arguments.firstIndex(of: "--screenshots"), index + 1 < arguments.count else { return false }
+            guard let index = arguments.firstIndex(of: "--screenshots"), index + 1 < arguments.count else {
+                return false
+            }
             Task {
                 do { try await take(into: URL(filePath: arguments[index + 1])) } catch { print(error) }
                 NSApp.terminate(nil)
@@ -56,8 +58,11 @@
         private static func picture(of view: some View, dark: Bool, to file: URL) async throws {
             let host = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor)))
             let window = NSWindow(
-                contentRect: NSRect(origin: NSPoint(x: 100, y: 100), size: host.fittingSize), styleMask: [.borderless],
-                backing: .buffered, defer: false)
+                contentRect: NSRect(origin: NSPoint(x: 100, y: 100), size: host.fittingSize),
+                styleMask: [.borderless],
+                backing: .buffered,
+                defer: false
+            )
             window.isReleasedWhenClosed = false
             window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
             window.contentView = host
@@ -71,9 +76,17 @@
             // Always at double resolution, whatever the display.
             guard
                 let image = NSBitmapImageRep(
-                    bitmapDataPlanes: nil, pixelsWide: Int(view.bounds.width) * 2,
-                    pixelsHigh: Int(view.bounds.height) * 2, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
-                    isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+                    bitmapDataPlanes: nil,
+                    pixelsWide: Int(view.bounds.width) * 2,
+                    pixelsHigh: Int(view.bounds.height) * 2,
+                    bitsPerSample: 8,
+                    samplesPerPixel: 4,
+                    hasAlpha: true,
+                    isPlanar: false,
+                    colorSpaceName: .deviceRGB,
+                    bytesPerRow: 0,
+                    bitsPerPixel: 0
+                )
             else { return }
             image.size = view.bounds.size
             view.cacheDisplay(in: view.bounds, to: image)

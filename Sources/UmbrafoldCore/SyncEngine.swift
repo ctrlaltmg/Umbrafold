@@ -45,6 +45,8 @@ public final class SyncEngine {
     @ObservationIgnored private var firstChange: ContinuousClock.Instant?
     @ObservationIgnored private var needsEverything = true
     @ObservationIgnored private var allowsDeletionsOnce = false
+    /// Set once the folders turn out to be unsafe. Nothing starts a sync after that.
+    @ObservationIgnored private var isRefused = false
     /// Why deletions wait for approval.
     @ObservationIgnored private var approvalReason: String?
 
@@ -57,6 +59,7 @@ public final class SyncEngine {
     // MARK: - Control
 
     public func start() {
+        guard !isRefused else { return }
         guard !pair.isPaused else {
             state = .paused
             return
@@ -83,13 +86,14 @@ public final class SyncEngine {
     /// Doesn't sync this pair at all, because its folders aren't safe to use.
     public func refuse(because reason: String) {
         stop()
+        isRefused = true
         state = .failed(reason)
         Log.write("[\(pair.name)] refused: \(reason)")
     }
 
     /// Applies changed settings, and syncs with them.
     public func update(_ pair: SyncPair) {
-        guard pair != self.pair else { return }
+        guard pair != self.pair, !isRefused else { return }
         Log.write("[\(pair.name)] settings changed")
         stop()
         self.pair = pair
@@ -116,7 +120,7 @@ public final class SyncEngine {
     // MARK: - Syncing
 
     private func schedule(after delay: Double) {
-        guard !pair.isPaused else { return }
+        guard !pair.isPaused, !isRefused else { return }
         timer?.cancel()
         timer = Task { [weak self] in
             if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }

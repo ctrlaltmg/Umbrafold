@@ -61,7 +61,7 @@ Under **Skip**, you can list items that aren't copied, one per line:
 
 ## Build it yourself
 
-Needs Xcode 26 or later.
+Needs Xcode 27.3 or later.
 
 ```bash
 ./scripts/build.sh    # build/Umbrafold.app, for this Mac

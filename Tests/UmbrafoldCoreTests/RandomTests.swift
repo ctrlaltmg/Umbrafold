@@ -59,7 +59,9 @@ import Testing
         switch action {
         case 0, 1, 2:
             try? files.createDirectory(
-                atPath: (full as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+                atPath: (full as NSString).deletingLastPathComponent,
+                withIntermediateDirectories: true
+            )
             let text = String(repeating: "z", count: Int.random(in: 0...3, using: &random)) + "\(random.next() % 9)"
             try? text.write(toFile: full, atomically: action == 1, encoding: .utf8)
         case 3: try? files.createDirectory(atPath: full, withIntermediateDirectories: true)
@@ -84,7 +86,8 @@ import Testing
             case S_IFDIR: return "\(path)/ \(info.st_mode & 0o777)"
             default:
                 let text = (try? String(contentsOfFile: full, encoding: .utf8)) ?? "unreadable"
-                return "\(path) \(info.st_mode & 0o777) \(info.st_mtimespec.tv_sec).\(info.st_mtimespec.tv_nsec) \(text)"
+                return
+                    "\(path) \(info.st_mode & 0o777) \(info.st_mtimespec.tv_sec).\(info.st_mtimespec.tv_nsec) \(text)"
             }
         }
     }

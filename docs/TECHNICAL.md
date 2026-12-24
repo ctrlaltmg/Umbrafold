@@ -13,6 +13,7 @@ flowchart LR
 | `ExcludeRules` | Decides what's skipped |
 | `PairValidator` | Refuses unsafe folders |
 | `WorkerProcess`, `Worker` | Start the worker, and lock it into its sandbox |
+| `SyncJob` | What the app asks of the worker, and what it reports back |
 | `Mirror` | Compares the folders, copies and deletes |
 | `FileCopier`, `Folder` | Copy single files, and reach them without following links |
 

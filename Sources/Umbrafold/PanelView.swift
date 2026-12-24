@@ -37,7 +37,8 @@ struct PanelView: View {
                 Button("Sync Everything Now", systemImage: "arrow.clockwise") { model.syncEverything() }
                     .disabled(model.isPaused)
                 Button(
-                    model.isPaused ? "Resume" : "Pause", systemImage: model.isPaused ? "play.fill" : "pause.fill",
+                    model.isPaused ? "Resume" : "Pause",
+                    systemImage: model.isPaused ? "play.fill" : "pause.fill",
                     action: model.togglePause
                 )
                 .contentTransition(.symbolEffect(.replace))

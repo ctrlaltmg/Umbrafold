@@ -53,7 +53,10 @@ let attempts: [(String, Bool)] = [
     ("run-program", canRun("/bin/ls")),
     ("run-copy", canRun(destination + "/tool")),
     ("signal-parent", kill(getppid(), 0) == 0),
-    ("unlock", (try? Worker.lockDown(source: "/private", destination: "/Users", isPreview: false)) != nil
-        && canOpen(outside, O_RDONLY)),
+    (
+        "unlock",
+        (try? Worker.lockDown(source: "/private", destination: "/Users", isPreview: false)) != nil
+            && canOpen(outside, O_RDONLY)
+    ),
 ]
 print(attempts.filter(\.1).map(\.0).joined(separator: " "))

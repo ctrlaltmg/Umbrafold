@@ -9,7 +9,9 @@ enum SettingsWindow {
     static func show(_ model: AppModel, pair: UUID? = nil) {
         // Made anew each time, so that it opens with the right folder and nothing stays in memory.
         window?.close()
-        let new = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model, selected: pair)))
+        let new = NSWindow(
+            contentViewController: NSHostingController(rootView: SettingsView(model: model, selected: pair))
+        )
         new.title = "Umbrafold Settings"
         new.styleMask = [.titled, .closable, .miniaturizable]
         new.isReleasedWhenClosed = false
@@ -34,7 +36,14 @@ struct SettingsView: View {
         Form {
             if let engine {
                 if model.engines.count > 1 {
-                    Picker("Folder", selection: Binding { engine.pair.id } set: { selected = $0 }) {
+                    Picker(
+                        "Folder",
+                        selection: Binding {
+                            engine.pair.id
+                        } set: {
+                            selected = $0
+                        }
+                    ) {
                         ForEach(model.engines, id: \.pair.id) { Text($0.pair.name).tag($0.pair.id) }
                     }
                 }
@@ -52,10 +61,14 @@ struct SettingsView: View {
 
     private var welcome: some View {
         VStack(spacing: 10) {
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 72, height: 72).accessibilityHidden(true)
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 72, height: 72).accessibilityHidden(
+                true
+            )
             Text("Keep a copy that’s always up to date").font(.title3.weight(.semibold))
-            Text("Choose a folder and where its copy goes. Umbrafold then stays in the menu bar and copies every change within a second.")
-                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(
+                "Choose a folder and where its copy goes. Umbrafold then stays in the menu bar and copies every change within a second."
+            )
+            .foregroundStyle(.secondary).multilineTextAlignment(.center)
             Button("Add a Folder…", action: model.addFolder).buttonStyle(.borderedProminent).controlSize(.large)
                 .disabled(model.settingsProblem != nil)
         }
@@ -72,10 +85,13 @@ struct SettingsView: View {
                 }
             Toggle(
                 "Notify me when something needs attention",
-                isOn: Binding { model.notifies } set: {
+                isOn: Binding {
+                    model.notifies
+                } set: {
                     model.notifies = $0
                     if $0 { Notifier.askForPermission() }
-                })
+                }
+            )
             LabeledContent("Activity") { Button("Show Log…") { showsLog = true } }
         }
     }
@@ -89,7 +105,11 @@ private struct PairSettings: View {
     private var pair: SyncPair { engine.pair }
 
     private func toggle(_ value: WritableKeyPath<SyncPair, Bool>) -> Binding<Bool> {
-        Binding { pair[keyPath: value] } set: { isOn in model.update(engine) { $0[keyPath: value] = isOn } }
+        Binding {
+            pair[keyPath: value]
+        } set: { isOn in
+            model.update(engine) { $0[keyPath: value] = isOn }
+        }
     }
 
     var body: some View {
@@ -98,7 +118,13 @@ private struct PairSettings: View {
             folder("Copy to", pair.destination, shownAs: destination)
         }
         Section {
-            Toggle(isOn: Binding { pair.mirrorDeletions } set: { model.setMirroring($0, for: engine) }) {
+            Toggle(
+                isOn: Binding {
+                    pair.mirrorDeletions
+                } set: {
+                    model.setMirroring($0, for: engine)
+                }
+            ) {
                 Text("Mirror deletions")
                 Text("Files you delete are removed from the copy too.")
             }
@@ -132,22 +158,32 @@ private struct PairSettings: View {
 
     private func folder(_ title: String, _ path: String, shownAs name: String) -> some View {
         LabeledContent(title) {
-            Button { Dialogs.showInFinder(path) } label: { Label(name, systemImage: "folder").lineLimit(1) }
-                .buttonStyle(.plain)
-                .help(Paths.abbreviated(path))
+            Button {
+                Dialogs.showInFinder(path)
+            } label: {
+                Label(name, systemImage: "folder").lineLimit(1)
+            }
+            .buttonStyle(.plain)
+            .help(Paths.abbreviated(path))
         }
     }
 
     private var limit: Int { pair.maxDeletions > 0 ? pair.maxDeletions : SyncPair.defaultMaxDeletions }
 
     private var asksBeforeLargeDeletions: Binding<Bool> {
-        Binding { pair.maxDeletions > 0 } set: { isOn in
+        Binding {
+            pair.maxDeletions > 0
+        } set: { isOn in
             model.update(engine) { $0.maxDeletions = isOn ? SyncPair.defaultMaxDeletions : 0 }
         }
     }
 
     private var maxDeletions: Binding<Int> {
-        Binding { pair.maxDeletions } set: { number in model.update(engine) { $0.maxDeletions = max(1, number) } }
+        Binding {
+            pair.maxDeletions
+        } set: { number in
+            model.update(engine) { $0.maxDeletions = max(1, number) }
+        }
     }
 
     private var skipped: String {
@@ -179,8 +215,10 @@ private struct SkippedItemsView: View {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("Save") {
-                    save(text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
-                        .filter { !$0.isEmpty })
+                    save(
+                        text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
+                            .filter { !$0.isEmpty }
+                    )
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction)

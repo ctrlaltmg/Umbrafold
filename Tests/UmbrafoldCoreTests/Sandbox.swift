@@ -40,7 +40,9 @@ final class Playground {
     func write(_ path: String, _ text: String = "x", in folder: String? = nil) {
         let path = (folder ?? source) + "/" + path
         try! FileManager.default.createDirectory(
-            atPath: (path as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+            atPath: (path as NSString).deletingLastPathComponent,
+            withIntermediateDirectories: true
+        )
         try! text.write(toFile: path, atomically: false, encoding: .utf8)
     }
     func writeCopy(_ path: String, _ text: String = "x") { write(path, text, in: destination) }

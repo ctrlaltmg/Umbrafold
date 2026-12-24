@@ -54,8 +54,11 @@ public struct WorkerProcess: Sendable {
                         return continuation.resume(returning: SyncReport(failure: .other(error.localizedDescription)))
                     }
                     var job = SyncJob(
-                        source: source, destination: destination, excludes: pair.excludes,
-                        mirrorsDeletions: pair.mirrorDeletions)
+                        source: source,
+                        destination: destination,
+                        excludes: pair.excludes,
+                        mirrorsDeletions: pair.mirrorDeletions
+                    )
                     configure(&job)
                     continuation.resume(returning: run(process, job, started))
                 }

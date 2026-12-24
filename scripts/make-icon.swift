@@ -11,15 +11,26 @@ func folder(x: CGFloat, y: CGFloat) -> NSBezierPath {
     let path = NSBezierPath()
     path.move(to: NSPoint(x: frame.minX, y: frame.minY + radius))
     path.appendArc(
-        from: NSPoint(x: frame.minX, y: frame.maxY), to: NSPoint(x: tabEnd, y: frame.maxY), radius: radius)
+        from: NSPoint(x: frame.minX, y: frame.maxY),
+        to: NSPoint(x: tabEnd, y: frame.maxY),
+        radius: radius
+    )
     path.curve(
-        to: NSPoint(x: tabEnd + 74, y: top), controlPoint1: NSPoint(x: tabEnd + 36, y: frame.maxY),
-        controlPoint2: NSPoint(x: tabEnd + 38, y: top))
+        to: NSPoint(x: tabEnd + 74, y: top),
+        controlPoint1: NSPoint(x: tabEnd + 36, y: frame.maxY),
+        controlPoint2: NSPoint(x: tabEnd + 38, y: top)
+    )
     path.appendArc(from: NSPoint(x: frame.maxX, y: top), to: NSPoint(x: frame.maxX, y: frame.minY), radius: radius)
     path.appendArc(
-        from: NSPoint(x: frame.maxX, y: frame.minY), to: NSPoint(x: frame.minX, y: frame.minY), radius: radius)
+        from: NSPoint(x: frame.maxX, y: frame.minY),
+        to: NSPoint(x: frame.minX, y: frame.minY),
+        radius: radius
+    )
     path.appendArc(
-        from: NSPoint(x: frame.minX, y: frame.minY), to: NSPoint(x: frame.minX, y: frame.maxY), radius: radius)
+        from: NSPoint(x: frame.minX, y: frame.minY),
+        to: NSPoint(x: frame.minX, y: frame.maxY),
+        radius: radius
+    )
     path.close()
     return path
 }
@@ -27,7 +38,10 @@ func folder(x: CGFloat, y: CGFloat) -> NSBezierPath {
 /// Draws on a canvas of 1024 × 1024.
 func draw() {
     let tile = NSBezierPath(
-        roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 186, yRadius: 186)
+        roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824),
+        xRadius: 186,
+        yRadius: 186
+    )
     NSGradient(starting: color(0.17, 0.21, 0.29), ending: color(0.08, 0.10, 0.15))?.draw(in: tile, angle: -90)
 
     for (offset, alpha) in [(128.0, 0.20), (64.0, 0.45)] {
@@ -48,14 +62,25 @@ for size in [16, 32, 128, 256, 512] {
         let pixels = size * scale
         guard
             let image = NSBitmapImageRep(
-                bitmapDataPlanes: nil, pixelsWide: pixels, pixelsHigh: pixels, bitsPerSample: 8, samplesPerPixel: 4,
-                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
+                bitmapDataPlanes: nil,
+                pixelsWide: pixels,
+                pixelsHigh: pixels,
+                bitsPerSample: 8,
+                samplesPerPixel: 4,
+                hasAlpha: true,
+                isPlanar: false,
+                colorSpaceName: .deviceRGB,
+                bytesPerRow: 0,
+                bitsPerPixel: 0
+            ),
             let context = NSGraphicsContext(bitmapImageRep: image)
         else { fatalError("Couldn't create the image") }
         NSGraphicsContext.current = context
         context.cgContext.scaleBy(x: CGFloat(pixels) / 1024, y: CGFloat(pixels) / 1024)
         draw()
-        guard let png = image.representation(using: .png, properties: [:]) else { fatalError("Couldn't save the image") }
+        guard let png = image.representation(using: .png, properties: [:]) else {
+            fatalError("Couldn't save the image")
+        }
         let name = "icon_\(size)x\(size)\(scale == 2 ? "@2x" : "").png"
         try png.write(to: URL(fileURLWithPath: output).appendingPathComponent(name))
     }

@@ -48,6 +48,8 @@ public enum Worker {
 /// Apple's own sandbox, as used by browsers for their helper programs. It isn't in the public headers.
 @_silgen_name("sandbox_init_with_parameters")
 private func sandboxInit(
-    _ profile: UnsafePointer<CChar>, _ flags: UInt64, _ parameters: UnsafePointer<UnsafePointer<CChar>?>,
+    _ profile: UnsafePointer<CChar>,
+    _ flags: UInt64,
+    _ parameters: UnsafePointer<UnsafePointer<CChar>?>,
     _ message: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>
 ) -> Int32
