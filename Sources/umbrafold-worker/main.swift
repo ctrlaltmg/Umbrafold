@@ -1,0 +1,3 @@
+import UmbrafoldCore
+
+Worker.main()
